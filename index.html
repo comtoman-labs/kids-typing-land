@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>보미와 주니의 신나는 타자나라 ⌨️✨</title>
+    <!-- Google Fonts: Outfits & Jua (Cute Korean Font) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&family=Outfit:wght@400;600;800&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-default">
+    <!-- Global Theme Toggle -->
+    <div class="global-theme-toggle">
+        <button id="btn-global-theme" class="btn-circle" title="다크/라이트 모드 변경">☀️</button>
+    </div>
+
+    <!-- Background Sparkles / Decorative elements -->
+    <div class="bg-decorations">
+        <div class="bubble bubble-1"></div>
+        <div class="bubble bubble-2"></div>
+        <div class="bubble bubble-3"></div>
+    </div>
+
+    <!-- App Container -->
+    <div id="app" class="app-container">
+        
+        <!-- 1. PROFILE VIEW -->
+        <section id="profile-view" class="view active">
+            <h1 class="app-title">⌨️ 신나는 타자나라 ✨</h1>
+            <p class="app-subtitle">안녕! 너의 이름은 무엇이니?</p>
+            
+            <div class="profile-cards">
+                <!-- Dynamically populated from state.js -->
+            </div>
+            
+            <div style="display: flex; justify-content: center; margin-top: 30px;">
+                <button id="btn-profile-settings" class="btn-secondary">⚙️ 사용자 및 타자 설정</button>
+            </div>
+        </section>
+
+        <!-- 2. MENU VIEW -->
+        <section id="menu-view" class="view">
+            <header class="menu-header">
+                <div class="user-pill">
+                    <span id="current-user-avatar">🌸</span>
+                    <span id="current-user-name">보미</span>의 방
+                </div>
+                <div style="display: flex; gap: 8px;">
+                    <button id="btn-menu-settings" class="btn-circle" title="설정">⚙️</button>
+                    <button id="btn-change-profile" class="btn-secondary small">👤 프로필 바꾸기</button>
+                </div>
+            </header>
+
+            <main class="menu-main">
+                <!-- User Dashboard / Stats -->
+                <section class="user-dashboard card-glass">
+                    <h2 class="section-title">📊 나의 공부 기록</h2>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-label">⭐ 누적 별점</span>
+                            <span id="stat-stars" class="stat-val">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">🚀 최고 타수</span>
+                            <span id="stat-wpm" class="stat-val">0 타</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">🎯 평균 정확도</span>
+                            <span id="stat-accuracy" class="stat-val">0%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="badges-container">
+                        <h3 class="sub-section-title">🏆 내가 획득한 뱃지</h3>
+                        <div id="badges-list" class="badges-list">
+                            <!-- Badges will be generated dynamically -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Game Modes Selection -->
+                <section class="game-modes">
+                    <h2 class="section-title">🎮 연습 게임 선택하기</h2>
+                    <div class="modes-grid">
+                        <div class="mode-card" data-mode="explorer">
+                            <div class="mode-icon">🔍</div>
+                            <h3>1단계: 자판 익히기</h3>
+                            <p>자음, 모음, 왼손, 오른손, 숫자, 영어 등 손쉽게 자판 위치를 익혀보세요!</p>
+                            <span class="btn-primary mini">출발!</span>
+                        </div>
+                        <div class="mode-card" data-mode="practice">
+                            <div class="mode-icon">🍎</div>
+                            <h3>2단계: 단어 연습</h3>
+                            <p>자리별 익히기와 재미있는 단어 연습으로 타자 실력을 쑥쑥!</p>
+                            <span class="btn-primary mini">출발!</span>
+                        </div>
+                        <div class="mode-card" data-mode="sentence">
+                            <div class="mode-icon">📖</div>
+                            <h3>3단계: 문장 연습</h3>
+                            <p>긴 문장을 한 글자씩 입력하며 타자 실력을 더욱 향상시켜보세요!</p>
+                            <span class="btn-primary mini">출발!</span>
+                        </div>
+                        <div class="mode-card" data-mode="falling">
+                            <div class="mode-icon">🎈</div>
+                            <h3>4단계: 풍선 터뜨리기</h3>
+                            <p>하늘에서 내려오는 풍선을 타자 쳐서 팡팡 터뜨리세요!</p>
+                            <span class="btn-primary mini">출발!</span>
+                        </div>
+
+                    </div>
+                </section>
+            </main>
+        </section>
+
+        <!-- 3. GAME PLAY VIEW -->
+        <section id="game-view" class="view">
+            <!-- Game Top bar -->
+            <header class="game-header">
+                <button id="btn-back-to-menu" class="btn-secondary small">🏠 나가기</button>
+                
+                <div class="game-title-info">
+                    <span id="game-mode-badge" class="badge">1단계: 자판 익히기</span>
+                </div>
+
+                <div class="game-controls">
+                    <button id="btn-toggle-sound" class="btn-circle" title="소리 켜기/끄기">🔊</button>
+                    <button id="btn-toggle-tts" class="btn-circle" title="읽어주기 켜기/끄기">🗣️</button>
+                    <div class="language-indicator" id="btn-toggle-lang">KO</div>
+                </div>
+            </header>
+
+            <!-- Game Sandbox (Dynamically swaps contents) -->
+            <div id="game-sandbox" class="game-sandbox-container">
+                
+                <!-- Sub-view: Explorer Game -->
+                <div id="game-sub-explorer" class="game-subview active">
+                    <div class="practice-controls card-glass">
+                        <label for="explorer-select">코스 선택: </label>
+                        <select id="explorer-select" class="styled-select">
+                            <!-- Populated dynamically -->
+                        </select>
+                    </div>
+
+                    <div class="explorer-card card-glass animate-bounce-slow">
+                        <div class="explorer-prompt">이 키를 눌러보세요!</div>
+                        <div id="explorer-target-char" class="explorer-char">A</div>
+                        <div id="explorer-meaning" class="explorer-meaning">Apple (사과)</div>
+                        <div id="explorer-char-description" class="explorer-desc">검지 손가락으로 눌러요</div>
+                    </div>
+                </div>
+
+                <!-- Sub-view: Practice Game -->
+                <div id="game-sub-practice" class="game-subview">
+                    <div class="practice-controls card-glass">
+                        <label for="practice-select">코스 선택: </label>
+                        <select id="practice-select" class="styled-select">
+                            <!-- Populated dynamically -->
+                        </select>
+                    </div>
+                    
+                    <div class="practice-display card-glass">
+                        <div class="practice-stats">
+                            <span id="practice-stat-progress">0/10</span>
+                            <span id="practice-stat-wpm">타수: 0</span>
+                            <span id="practice-stat-acc">정확도: 100%</span>
+                        </div>
+                        <div class="practice-target-container">
+                            <div id="practice-target-word" class="practice-target-word">사과</div>
+                            <div id="practice-romanization" class="practice-romanization">s-a-g-w-a</div>
+                        </div>
+                        <div class="practice-input-container">
+                            <input type="text" id="practice-input-box" placeholder="여기에 타이핑하세요" autocomplete="off" autofocus>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub-view: Sentence Game -->
+                <div id="game-sub-sentence" class="game-subview">
+                    <div class="practice-controls card-glass">
+                        <label for="sentence-select">코스 선택: </label>
+                        <select id="sentence-select" class="styled-select">
+                            <!-- Populated dynamically -->
+                        </select>
+                    </div>
+                    
+                    <div class="practice-display card-glass">
+                        <div class="practice-stats">
+                            <span id="sentence-stat-progress">0/5</span>
+                            <span id="sentence-stat-wpm">타수: 0</span>
+                            <span id="sentence-stat-acc">정확도: 100%</span>
+                        </div>
+                        <div class="sentence-target-container">
+                            <div id="sentence-target-text" class="sentence-target-text">나비가 날아갑니다.</div>
+                        </div>
+                        <div class="practice-input-container">
+                            <input type="text" id="sentence-input-box" placeholder="문장을 치고 Enter를 누르세요!" autocomplete="off">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub-view: Falling Game -->
+
+                <div id="game-sub-falling" class="game-subview">
+                    <div class="falling-hud">
+                        <div class="hud-item">🏆 점수: <span id="falling-score">0</span></div>
+                        <div class="hud-item">🔥 콤보: <span id="falling-combo">0</span></div>
+                        <div class="hud-item">
+                            ⚙️ 속도: 
+                            <select id="falling-speed-select" class="styled-select-mini">
+                                <option value="0.4">매우 느림🐢</option>
+                                <option value="0.7">느림🐌</option>
+                                <option value="1.0" selected>보통⭐</option>
+                                <option value="1.4">빠름🐇</option>
+                                <option value="1.9">매우 빠름🐆</option>
+                            </select>
+                        </div>
+                        <div class="hud-item">❤️ 생명: <div id="falling-hearts" class="hearts-container">❤️❤️❤️</div></div>
+                    </div>
+                    
+                    <!-- Falling Game Play Area -->
+                    <div id="falling-playfield" class="falling-playfield card-glass">
+                        <!-- Balloons fall here -->
+                        <div id="falling-start-overlay" class="playfield-overlay">
+                            <h3>🎈 풍선 터뜨리기 게임 🎈</h3>
+                            <p>하늘에서 떨어지는 풍선의 글자를 치고 Enter를 누르세요!</p>
+                            <button id="btn-start-falling" class="btn-primary">게임 시작!</button>
+                        </div>
+                        <div id="falling-gameover-overlay" class="playfield-overlay hidden">
+                            <h3 class="danger-text">😢 게임 오버!</h3>
+                            <p>최종 점수: <span id="falling-final-score">0</span> 점</p>
+                            <p>획득한 별: <span id="falling-final-stars">⭐ 0</span></p>
+                            <button id="btn-restart-falling" class="btn-primary">다시 도전하기</button>
+                        </div>
+                    </div>
+
+                    <div class="falling-input-bar">
+                        <input type="text" id="falling-input-box" placeholder="단어를 치고 Enter!" autocomplete="off">
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Virtual Keyboard -->
+            <div class="keyboard-wrapper card-glass">
+                <div class="keyboard-legend">
+                    <span class="finger-dot dot-pink">왼손 새끼</span>
+                    <span class="finger-dot dot-purple">왼손 약지</span>
+                    <span class="finger-dot dot-blue">왼손 중지</span>
+                    <span class="finger-dot dot-green">왼손 검지</span>
+                    <span class="finger-dot dot-orange">양손 엄지</span>
+                    <span class="finger-dot dot-green">오른손 검지</span>
+                    <span class="finger-dot dot-blue">오른손 중지</span>
+                    <span class="finger-dot dot-purple">오른손 약지</span>
+                    <span class="finger-dot dot-pink">오른손 새끼</span>
+                </div>
+                <div id="virtual-keyboard" class="virtual-keyboard">
+                    <!-- Synthesized in js/keyboard.js based on current language -->
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- 4. SETTINGS VIEW -->
+    <section id="settings-view" class="view">
+        <header class="settings-header">
+            <h2>⚙️ 신나는 타자나라 설정</h2>
+            <button id="btn-settings-close" class="btn-secondary small">❌ 닫기</button>
+        </header>
+        
+        <main class="settings-main card-glass">
+            <!-- Tabs navigation -->
+            <div class="settings-tabs">
+                <button class="tab-btn active" data-tab="tab-profiles">👤 사용자 관리</button>
+                <button class="tab-btn" data-tab="tab-words">📝 단어/문장 편집</button>
+                <button class="tab-btn" data-tab="tab-options">⚙️ 게임 설정</button>
+            </div>
+            
+            <!-- Tab Contents: Profiles -->
+            <div id="tab-profiles" class="tab-content active">
+                <div class="profiles-settings-grid" id="profiles-settings-list">
+                    <!-- Populated dynamically -->
+                </div>
+                <button id="btn-add-profile" class="btn-primary small" style="margin-top: 20px; align-self: flex-start;">➕ 사용자 추가</button>
+            </div>
+            
+            <!-- Tab Contents: Words -->
+            <div id="tab-words" class="tab-content">
+                <div class="words-settings-controls">
+                    <div>
+                        <label>언어: </label>
+                        <select id="settings-words-lang" class="styled-select-mini">
+                            <option value="ko">한국어 (KO)</option>
+                            <option value="en">영어 (EN)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>단계 선택: </label>
+                        <select id="settings-words-step" class="styled-select-mini">
+                            <option value="2">2단계 단어 연습</option>
+                            <option value="3">3단계 문장 연습</option>
+                            <option value="4">4단계 풍선 터뜨리기</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="words-textarea-container">
+                    <p class="settings-help">쉼표(,) 또는 줄바꿈으로 단어/문장을 구분해 입력하세요.</p>
+                    <textarea id="settings-words-textarea" class="settings-textarea" rows="12"></textarea>
+                </div>
+            </div>
+            
+            <!-- Tab Contents: Options -->
+            <div id="tab-options" class="tab-content">
+                <table class="settings-table">
+                    <thead>
+                        <tr>
+                            <th>단계</th>
+                            <th>글자 순서 랜덤</th>
+                            <th>TTS (음성 읽기)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1단계: 자판 익히기</td>
+                            <td><input type="checkbox" id="opt-1-random" class="settings-checkbox"></td>
+                            <td><input type="checkbox" id="opt-1-tts" class="settings-checkbox" checked></td>
+                        </tr>
+                        <tr>
+                            <td>2단계: 단어 연습</td>
+                            <td><input type="checkbox" id="opt-2-random" class="settings-checkbox"></td>
+                            <td><input type="checkbox" id="opt-2-tts" class="settings-checkbox" checked></td>
+                        </tr>
+                        <tr>
+                            <td>3단계: 문장 연습</td>
+                            <td><input type="checkbox" id="opt-3-random" class="settings-checkbox"></td>
+                            <td><input type="checkbox" id="opt-3-tts" class="settings-checkbox" checked></td>
+                        </tr>
+                        <tr>
+                            <td>4단계: 풍선 터뜨리기</td>
+                            <td><input type="checkbox" id="opt-4-random" class="settings-checkbox" checked></td>
+                            <td><input type="checkbox" id="opt-4-tts" class="settings-checkbox" checked></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Settings Actions -->
+            <div class="settings-actions">
+                <button id="btn-settings-save" class="btn-primary">저장하기</button>
+                <button id="btn-settings-cancel" class="btn-secondary">취소</button>
+            </div>
+        </main>
+    </section>
+
+    </div>
+
+    <!-- Core Logic Scripts (ES Modules) -->
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
