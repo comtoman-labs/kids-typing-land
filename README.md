@@ -7,6 +7,14 @@
 
 ---
 
+## 🖥️ 프로그램 실행 화면
+
+<p align="center">
+  <img src="doc/screenshot.png" alt="보미와 주니의 신나는 타자나라 실행 화면" width="100%">
+</p>
+
+---
+
 ## 🎨 주요 기능 (Key Features)
 
 ### 1단계: 자판 익히기 🔍
